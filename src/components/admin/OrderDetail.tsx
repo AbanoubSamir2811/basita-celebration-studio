@@ -111,9 +111,9 @@ export function OrderDetail({
   };
 
   return (
-    <Panel className="anim-rise-in space-y-6 bg-blush">
+    <Panel className="anim-rise-in space-y-6 tint-blush">
       <div className="flex flex-wrap items-center gap-3">
-        <h2 className="font-display text-4xl">
+        <h2 className="font-display text-3xl">
           {order.alias} · <span dir="ltr">{order.id}</span>
         </h2>
         <StatusPill status={order.status} />
@@ -140,11 +140,11 @@ export function OrderDetail({
       <OrderImages order={order} />
 
       <div>
-        <h3 className="font-display mb-3 text-3xl">{t("المحادثة", "Discussion")}</h3>
+        <h3 className="font-display mb-3 text-2xl">{t("المحادثة", "Discussion")}</h3>
         <Messages messages={order.messages} />
       </div>
 
-      <form onSubmit={(e) => void save(e)} className="space-y-5 rounded-3xl border-2 border-ink bg-card p-4 sm:p-6">
+      <form onSubmit={(e) => void save(e)} className="space-y-5 rounded-3xl border border-line bg-card p-4 sm:p-6">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field label={t("الحالة", "Status")}>
             <select className="field" value={status} onChange={(e) => setStatus(e.target.value as OrderStatus)}>
@@ -166,7 +166,7 @@ export function OrderDetail({
           </Field>
         </div>
 
-        <fieldset className="rounded-2xl border-2 border-dashed border-ink/40 p-4">
+        <fieldset className="rounded-2xl border border-dashed border-line/40 p-4">
           <legend className="px-2 font-bold">{t("حسابات الطلب (خاصة ببيتا)", "Order finances (private)")}</legend>
           <div className="grid gap-3 sm:grid-cols-3">
             <Field label={t("المحصل فعلاً (جنيه)", "Actually received (EGP)")}>

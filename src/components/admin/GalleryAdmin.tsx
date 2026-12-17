@@ -71,7 +71,7 @@ export function GalleryAdmin({ adminKey }: { adminKey: string }) {
 
   return (
     <Panel className="space-y-6">
-      <h2 className="font-display text-4xl">{t("إدارة الصور", "Gallery management")}</h2>
+      <h2 className="font-display text-3xl">{t("إدارة الصور", "Gallery management")}</h2>
       <form onSubmit={(e) => void submit(e)} className="grid gap-4 sm:grid-cols-2">
         <Field label={t("الاسم (اختياري)", "Name (optional)")}>
           <input className="field" maxLength={70} value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -109,7 +109,7 @@ export function GalleryAdmin({ adminKey }: { adminKey: string }) {
             <img src={item.url} alt={item.title} loading="lazy" className="aspect-square w-full object-cover" />
             <figcaption className="flex items-center justify-between gap-2 p-2 text-sm">
               <span className="min-w-0 truncate font-bold">{item.title || pick(GALLERY_CATEGORY_LABELS[item.category])}</span>
-              <button type="button" aria-label={t("شيل الصورة", "Remove photo")} className="shrink-0 cursor-pointer rounded-full border-2 border-ink p-1.5 hover:bg-destructive hover:text-destructive-foreground" disabled={busy} onClick={() => void destroy(item.id)}>
+              <button type="button" aria-label={t("شيل الصورة", "Remove photo")} className="shrink-0 cursor-pointer rounded-full border border-line p-1.5 hover:bg-destructive hover:text-destructive-foreground" disabled={busy} onClick={() => void destroy(item.id)}>
                 <Trash2 className="size-4" />
               </button>
             </figcaption>

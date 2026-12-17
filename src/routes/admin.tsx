@@ -34,7 +34,7 @@ const TABS: { id: Tab; label: [string, string] }[] = [
   { id: "finance", label: ["الحسابات", "Finances"] },
   { id: "gallery", label: ["الصور", "Gallery"] },
 ];
-const STAT_TONES = ["bg-sun", "bg-lilac", "bg-mint", "bg-blush", "bg-sky", "bg-tangerine"];
+const STAT_TONES = ["tint-sun", "tint-lilac", "tint-mint", "tint-blush", "tint-sky", "tint-tangerine"];
 
 function AdminPage() {
   const { t, pick } = useLang();
@@ -125,7 +125,7 @@ function AdminPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Kicker>{pick(BRAND)}</Kicker>
-          <h1 className="font-display mt-4 text-[clamp(3rem,8vw,5.5rem)]">{t("إدارة التورت.", "Order studio")}</h1>
+          <h1 className="font-display mt-4 text-[clamp(2.6rem,6.5vw,4.6rem)]">{t("إدارة التورت.", "Order studio")}</h1>
         </div>
         {adminKey ? (
           <button type="button" className={btn("cream", "sm")} onClick={logout}>
@@ -136,8 +136,8 @@ function AdminPage() {
       </div>
 
       {!adminKey ? (
-        <Panel className="mx-auto mt-10 max-w-md bg-sun">
-          <h2 className="font-display text-4xl">{t("دخول الإدارة", "Owner sign in")}</h2>
+        <Panel className="mx-auto mt-10 max-w-md tint-sun">
+          <h2 className="font-display text-3xl">{t("دخول الإدارة", "Owner sign in")}</h2>
           <form onSubmit={(e) => void login(e)} className="mt-4 space-y-4">
             <Field label={t("مفتاح الدخول", "Access key")}>
               <input className="field" type="password" autoComplete="current-password" value={keyInput} onChange={(e) => setKeyInput(e.target.value)} required />
@@ -228,7 +228,7 @@ function OrderRow({ order, onOpen }: { order: AdminOrder; onOpen: (id: string) =
     <button
       type="button"
       onClick={() => onOpen(order.id)}
-      className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border-2 border-ink bg-background px-4 py-3 text-start transition-transform hover:-translate-y-0.5 hover:bg-sun"
+      className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-line bg-background px-4 py-3 text-start transition-transform hover:-translate-y-0.5 hover:bg-foreground/10"
     >
       <span className="min-w-0">
         <strong className="block truncate">
@@ -247,8 +247,8 @@ function StatTiles({ tiles }: { tiles: [string, string][] }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       {tiles.map(([value, label], i) => (
-        <div key={label} className={`sticker-sm rounded-2xl p-4 ${STAT_TONES[i % STAT_TONES.length]}`} style={{ rotate: `${i % 2 === 0 ? -1 : 1}deg` }}>
-          <strong className="font-display block text-4xl font-normal">{value}</strong>
+        <div key={label} className={`sticker-sm rounded-2xl p-4 ${STAT_TONES[i % STAT_TONES.length]}`}>
+          <strong className="font-display block text-4xl">{value}</strong>
           <span className="text-sm font-bold">{label}</span>
         </div>
       ))}
@@ -282,7 +282,7 @@ function OrdersTab({ orders, onOpen, onPickDay }: { orders: AdminOrder[]; onOpen
       />
       <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
         <Panel>
-          <h2 className="font-display text-4xl">{t("الطلبات", "Orders")}</h2>
+          <h2 className="font-display text-3xl">{t("الطلبات", "Orders")}</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <Field label={t("الحالة", "Status")}>
               <select className="field" value={status} onChange={(e) => setStatus(e.target.value as OrderStatus | "")}>
@@ -306,8 +306,8 @@ function OrdersTab({ orders, onOpen, onPickDay }: { orders: AdminOrder[]; onOpen
             )}
           </div>
         </Panel>
-        <Panel className="bg-mint">
-          <h2 className="font-display text-4xl">{t("مواعيد التسليم", "Upcoming dates")}</h2>
+        <Panel className="tint-mint">
+          <h2 className="font-display text-3xl">{t("مواعيد التسليم", "Upcoming dates")}</h2>
           <div className="mt-4 space-y-2">
             {dates.length > 0 ? (
               dates.map(([d, n]) => (
@@ -315,7 +315,7 @@ function OrdersTab({ orders, onOpen, onPickDay }: { orders: AdminOrder[]; onOpen
                   key={d}
                   type="button"
                   onClick={() => onPickDay(d)}
-                  className="flex w-full cursor-pointer items-center justify-between rounded-2xl border-2 border-ink bg-card px-4 py-2.5 transition-transform hover:-translate-y-0.5"
+                  className="flex w-full cursor-pointer items-center justify-between rounded-2xl border border-line bg-card px-4 py-2.5 transition-transform hover:-translate-y-0.5"
                 >
                   <span>{date(d)}</span>
                   <strong>
@@ -368,12 +368,12 @@ function ScheduleTab({
 
   return (
     <Panel>
-      <h2 className="font-display text-4xl">{t("جدول التسليمات", "Delivery schedule")}</h2>
+      <h2 className="font-display text-3xl">{t("جدول التسليمات", "Delivery schedule")}</h2>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button type="button" className={btn("cream", "sm")} onClick={() => shift(-1)}>
           {t("الشهر السابق", "Previous month")}
         </button>
-        <strong className="font-display min-w-36 text-center text-2xl font-normal">{monthLabel}</strong>
+        <strong className="font-display min-w-36 text-center text-2xl">{monthLabel}</strong>
         <button type="button" className={btn("cream", "sm")} onClick={() => shift(1)}>
           {t("الشهر التالي", "Next month")}
         </button>
@@ -402,8 +402,8 @@ function ScheduleTab({
               aria-pressed={selected}
               aria-label={`${date(value)}, ${num(items.length)} ${t("طلبات", "orders")}`}
               onClick={() => onDay(value)}
-              className={`flex min-h-16 cursor-pointer flex-col items-center justify-start gap-0.5 rounded-xl border-2 border-ink p-1.5 transition-transform hover:-translate-y-0.5 ${
-                selected ? "bg-ink text-cream" : items.length > 0 ? "bg-sun" : "bg-background"
+              className={`flex min-h-16 cursor-pointer flex-col items-center justify-start gap-0.5 rounded-xl border border-line p-1.5 transition-transform hover:-translate-y-0.5 ${
+                selected ? "bg-foreground text-background" : items.length > 0 ? "tint-sun" : "bg-background"
               } ${value === today && !selected ? "ring-4 ring-primary" : ""}`}
             >
               <strong>{num(i + 1)}</strong>
@@ -418,7 +418,7 @@ function ScheduleTab({
         })}
       </div>
       <div className="mt-6 space-y-2.5">
-        <h3 className="font-display text-3xl">{date(day)}</h3>
+        <h3 className="font-display text-2xl">{date(day)}</h3>
         {dayOrders.length > 0 ? (
           dayOrders.map((order) => <OrderRow key={order.id} order={order} onOpen={onOpen} />)
         ) : (
@@ -444,7 +444,7 @@ function FinanceTab({ orders, onOpen }: { orders: AdminOrder[]; onOpen: (id: str
 
   return (
     <Panel>
-      <h2 className="font-display text-4xl">{t("حسابات الشغل", "Simple finances")}</h2>
+      <h2 className="font-display text-3xl">{t("حسابات الشغل", "Simple finances")}</h2>
       <p className="mt-2 text-sm text-muted-foreground">
         {t(
           "الفلوس اللي اتحصلت فعلًا ومصاريف الطلبات المسجلة، مش حسابات محاسبية معقدة.",
@@ -464,7 +464,7 @@ function FinanceTab({ orders, onOpen }: { orders: AdminOrder[]; onOpen: (id: str
           ] as [string, string][]
         ).map(([value, label], i) => (
           <div key={label} className={`sticker-sm rounded-2xl p-4 ${STAT_TONES[i % STAT_TONES.length]}`}>
-            <strong className="font-display block text-3xl font-normal">{value}</strong>
+            <strong className="font-display block text-3xl">{value}</strong>
             <span className="text-sm font-bold">{label}</span>
           </div>
         ))}
@@ -478,7 +478,7 @@ function FinanceTab({ orders, onOpen }: { orders: AdminOrder[]; onOpen: (id: str
                 key={order.id}
                 type="button"
                 onClick={() => onOpen(order.id)}
-                className="flex w-full cursor-pointer flex-wrap items-center gap-x-5 gap-y-1 rounded-2xl border-2 border-ink bg-background px-4 py-3 text-start transition-transform hover:-translate-y-0.5 hover:bg-sun"
+                className="flex w-full cursor-pointer flex-wrap items-center gap-x-5 gap-y-1 rounded-2xl border border-line bg-background px-4 py-3 text-start transition-transform hover:-translate-y-0.5 hover:bg-foreground/10"
               >
                 <span className="min-w-40 grow">
                   <strong className="block">

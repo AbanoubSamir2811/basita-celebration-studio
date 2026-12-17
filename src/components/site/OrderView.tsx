@@ -23,7 +23,7 @@ export function OrderSummary({ order, extra = [] }: { order: PublicOrder; extra?
     ...(order.customerNote ? ([[t("ملاحظات العميل", "Customer notes"), order.customerNote]] as [string, string][]) : []),
   ];
   return (
-    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 rounded-2xl border-2 border-ink bg-background p-4">
+    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 rounded-2xl border border-line bg-background p-4">
       {rows.map(([label, value]) => (
         <div key={label} className="contents">
           <dt className="text-sm font-bold text-muted-foreground">{label}</dt>
@@ -51,7 +51,7 @@ export function OrderImages({ order }: { order: PublicOrder }) {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {entries.map((entry) => (
           <figure key={entry.src} className={entry.concept ? "col-span-2 row-span-2" : ""}>
-            <button type="button" onClick={() => setOpen(entry)} className="block w-full cursor-pointer overflow-hidden rounded-2xl border-2 border-ink transition-transform hover:-rotate-1 hover:scale-[1.02]">
+            <button type="button" onClick={() => setOpen(entry)} className="block w-full cursor-pointer overflow-hidden rounded-2xl border border-line transition-transform hover:-rotate-1 hover:scale-[1.02]">
               <img src={entry.src} alt={entry.caption} loading="lazy" className="aspect-square w-full object-cover" />
             </button>
             <figcaption className="mt-1 flex items-center justify-between gap-2 text-xs font-bold">
@@ -80,7 +80,7 @@ export function Messages({ messages }: { messages: OrderMessage[] }) {
     <div className="space-y-3">
       {messages.map((message, i) => (
         <div key={i} className={`flex ${message.from === "customer" ? "justify-start" : "justify-end"}`}>
-          <div className={`max-w-[85%] rounded-2xl border-2 border-ink px-4 py-2 ${message.from === "customer" ? "bg-sun" : "bg-mint"}`}>
+          <div className={`max-w-[85%] rounded-2xl border border-line px-4 py-2 ${message.from === "customer" ? "tint-sun" : "tint-mint"}`}>
             <small className="block text-xs font-bold opacity-70">{message.from === "customer" ? t("العميل", "Customer") : t("الإدارة", "Studio")}</small>
             <p className="whitespace-pre-wrap break-words">{message.text}</p>
           </div>

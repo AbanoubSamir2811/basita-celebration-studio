@@ -31,7 +31,7 @@
 
 @theme inline {
   --font-sans: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-display: "Lalezar", "Readex Pro", system-ui, sans-serif;
+  --font-display: "Alexandria", "Readex Pro", system-ui, sans-serif;
   --font-script: "Aref Ruqaa", "Fraunces", Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -61,6 +61,8 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
   --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-ember: var(--ember);
   --color-cream: var(--cream);
   --color-berry: var(--berry);
   --color-berry-deep: var(--berry-deep);
@@ -86,55 +88,58 @@
 }
 
 :root {
-  --radius: 1.1rem;
-  /* Party palette: cocoa ink on warm cream, with frosting brights. */
-  --ink: oklch(0.23 0.06 355);
-  --cream: oklch(0.975 0.022 85);
-  --berry: oklch(0.6 0.22 8);
-  --berry-deep: oklch(0.43 0.17 5);
-  --sun: oklch(0.88 0.16 92);
-  --mint: oklch(0.87 0.09 172);
-  --tangerine: oklch(0.76 0.17 52);
-  --lilac: oklch(0.8 0.1 300);
-  --sky: oklch(0.84 0.08 225);
-  --blush: oklch(0.92 0.05 15);
+  color-scheme: light;
+  --radius: 1.25rem;
+  /* Soft pastel party: rose, mauve and cream on a blush-white canvas, plum for text. */
+  --ink: oklch(0.31 0.05 322);
+  --cream: oklch(0.985 0.012 60);
+  --line: color-mix(in oklab, var(--ink) 13%, transparent);
+  --berry: oklch(0.66 0.16 2);
+  --berry-deep: oklch(0.52 0.16 2);
+  --ember: oklch(0.64 0.16 330);
+  --sun: oklch(0.92 0.09 88);
+  --mint: oklch(0.9 0.07 172);
+  --tangerine: oklch(0.86 0.09 55);
+  --lilac: oklch(0.8 0.09 300);
+  --sky: oklch(0.88 0.06 232);
+  --blush: oklch(0.87 0.08 5);
 
-  --background: var(--cream);
+  --background: oklch(0.975 0.015 5);
   --foreground: var(--ink);
-  --card: oklch(0.995 0.008 85);
+  --card: oklch(0.995 0.004 5);
   --card-foreground: var(--ink);
-  --popover: oklch(0.995 0.008 85);
+  --popover: oklch(0.995 0.004 5);
   --popover-foreground: var(--ink);
   --primary: var(--berry);
-  --primary-foreground: oklch(0.99 0.01 85);
-  --secondary: var(--sun);
+  --primary-foreground: oklch(0.995 0.004 5);
+  --secondary: var(--lilac);
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.94 0.025 80);
-  --muted-foreground: oklch(0.45 0.045 355);
-  --accent: var(--mint);
+  --muted: oklch(0.945 0.02 320);
+  --muted-foreground: oklch(0.48 0.045 322);
+  --accent: var(--lilac);
   --accent-foreground: var(--ink);
-  --destructive: oklch(0.55 0.23 27);
-  --destructive-foreground: oklch(0.99 0.01 85);
-  --border: var(--ink);
-  --input: var(--ink);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.995 0.004 5);
+  --border: var(--line);
+  --input: var(--line);
   --ring: var(--berry);
   --chart-1: var(--berry);
-  --chart-2: var(--mint);
+  --chart-2: var(--lilac);
   --chart-3: var(--sun);
-  --chart-4: var(--lilac);
+  --chart-4: var(--mint);
   --chart-5: var(--tangerine);
-  --sidebar: var(--cream);
+  --sidebar: var(--card);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--berry);
-  --sidebar-primary-foreground: oklch(0.99 0.01 85);
-  --sidebar-accent: var(--mint);
+  --sidebar-primary-foreground: oklch(0.995 0.004 5);
+  --sidebar-accent: var(--lilac);
   --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--ink);
+  --sidebar-border: var(--line);
   --sidebar-ring: var(--berry);
 
-  --shadow-pop: 5px 5px 0 0 var(--ink);
-  --shadow-pop-sm: 3px 3px 0 0 var(--ink);
-  --shadow-pop-lg: 9px 9px 0 0 var(--ink);
+  --gradient-party: linear-gradient(100deg, oklch(0.68 0.17 8), oklch(0.62 0.17 335) 50%, oklch(0.6 0.16 300));
+  --shadow-soft: inset 0 1px 0 0 oklch(1 0 0 / 0.7), 0 30px 60px -34px color-mix(in oklab, var(--ink) 45%, transparent);
+  --shadow-glow: 0 18px 44px -14px color-mix(in oklab, var(--berry) 70%, transparent);
 }
 
 @layer base {
@@ -144,9 +149,11 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: var(--background);
   }
 
   body {
+    position: relative;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -154,19 +161,32 @@
     overflow-x: hidden;
   }
 
+  /* Soft coloured light behind every page. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60vw 55vh at 88% -5%, color-mix(in oklab, var(--blush) 75%, transparent), transparent 70%),
+      radial-gradient(55vw 60vh at 0% 25%, color-mix(in oklab, var(--lilac) 55%, transparent), transparent 70%),
+      radial-gradient(60vw 50vh at 60% 105%, color-mix(in oklab, var(--tangerine) 45%, transparent), transparent 70%);
+  }
+
   h1,
   h2,
   h3 {
-    line-height: 1.15;
+    line-height: 1.2;
   }
 
   ::selection {
-    background: var(--sun);
+    background: var(--lilac);
     color: var(--ink);
   }
 
   :focus-visible {
-    outline: 3px solid var(--berry);
+    outline: 2px solid var(--berry);
     outline-offset: 3px;
   }
 }
@@ -175,7 +195,7 @@
 
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 800;
   letter-spacing: 0;
 }
 
@@ -184,65 +204,106 @@
   font-weight: 700;
 }
 
-/* Thick ink outline with a hard offset shadow, like a die-cut sticker. */
+/* Gradient-filled text for the words that should glow. */
+@utility text-glow {
+  background-image: var(--gradient-party);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Raised glass surfaces. */
 @utility sticker {
-  border: 2.5px solid var(--ink);
-  box-shadow: var(--shadow-pop);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
 }
 
 @utility sticker-sm {
-  border: 2px solid var(--ink);
-  box-shadow: var(--shadow-pop-sm);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.7), 0 10px 24px -18px color-mix(in oklab, var(--ink) 45%, transparent);
 }
 
 @utility sticker-lg {
-  border: 3px solid var(--ink);
-  box-shadow: var(--shadow-pop-lg);
+  border: 1px solid var(--line);
+  box-shadow:
+    var(--shadow-soft),
+    0 40px 110px -50px color-mix(in oklab, var(--berry) 80%, transparent);
 }
 
-/* Buttons that press into their shadow. */
+/* Buttons lift and glow. */
 @utility pop {
   transition:
-    transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1),
-    box-shadow 0.16s ease;
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
   &:hover:not(:disabled) {
-    transform: translate(-2px, -2px);
-    box-shadow: 7px 7px 0 0 var(--ink);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+    filter: brightness(1.04);
   }
   &:active:not(:disabled) {
-    transform: translate(3px, 3px);
-    box-shadow: 0 0 0 0 var(--ink);
+    transform: translateY(0) scale(0.97);
   }
+}
+
+@utility bg-party {
+  background-image: var(--gradient-party);
 }
 
 @utility field {
   width: 100%;
-  border: 2px solid var(--ink);
-  border-radius: 0.9rem;
-  background: var(--card);
-  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: oklch(1 0 0 / 0.75);
+  padding: 0.75rem 1rem;
   font-size: 1rem;
-  transition: box-shadow 0.15s ease;
+  color: var(--foreground);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
   &::placeholder {
-    color: color-mix(in oklab, var(--ink) 45%, transparent);
+    color: color-mix(in oklab, var(--foreground) 40%, transparent);
   }
   &:focus {
     outline: none;
-    box-shadow: 4px 4px 0 0 var(--berry);
+    border-color: var(--berry);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--berry) 22%, transparent);
   }
   &:disabled {
     opacity: 0.6;
   }
+  &:read-only {
+    opacity: 0.75;
+  }
+}
+
+/* Dark surfaces washed with one accent colour. */
+@utility tint-sun {
+  background-color: color-mix(in oklab, var(--sun) 55%, var(--card));
+}
+@utility tint-mint {
+  background-color: color-mix(in oklab, var(--mint) 50%, var(--card));
+}
+@utility tint-blush {
+  background-color: color-mix(in oklab, var(--blush) 42%, var(--card));
+}
+@utility tint-lilac {
+  background-color: color-mix(in oklab, var(--lilac) 40%, var(--card));
+}
+@utility tint-sky {
+  background-color: color-mix(in oklab, var(--sky) 50%, var(--card));
+}
+@utility tint-tangerine {
+  background-color: color-mix(in oklab, var(--tangerine) 50%, var(--card));
 }
 
 @utility confetti-dots {
   background-image:
-    radial-gradient(circle at 12% 18%, color-mix(in oklab, var(--berry) 55%, transparent) 0 3px, transparent 4px),
-    radial-gradient(circle at 78% 32%, color-mix(in oklab, var(--tangerine) 70%, transparent) 0 3px, transparent 4px),
-    radial-gradient(circle at 42% 72%, color-mix(in oklab, var(--lilac) 80%, transparent) 0 3px, transparent 4px),
-    radial-gradient(circle at 90% 85%, color-mix(in oklab, var(--mint) 90%, transparent) 0 4px, transparent 5px),
-    radial-gradient(circle at 60% 8%, color-mix(in oklab, var(--sun) 95%, transparent) 0 4px, transparent 5px);
-  background-size: 220px 220px;
+    radial-gradient(circle at 12% 18%, color-mix(in oklab, var(--berry) 70%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 32%, color-mix(in oklab, var(--tangerine) 70%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 42% 72%, color-mix(in oklab, var(--lilac) 80%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 90% 85%, color-mix(in oklab, var(--mint) 70%, transparent) 0 3px, transparent 4px),
+    radial-gradient(circle at 60% 8%, color-mix(in oklab, var(--sun) 80%, transparent) 0 3px, transparent 4px);
+  background-size: 240px 240px;
 }
 
 /* ---------- Motion ---------- */
@@ -369,54 +430,96 @@
   }
 }
 
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6%, -8%, 0) scale(1.15);
+  }
+  66% {
+    transform: translate3d(-7%, 6%, 0) scale(0.92);
+  }
+}
+@keyframes bulb {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+  50% {
+    opacity: 0.55;
+    filter: brightness(0.95);
+  }
+}
+@keyframes sheen {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
 @utility anim-balloon {
-  animation: balloon-rise 6s ease-in-out infinite;
+  animation: balloon-rise 7s ease-in-out infinite;
 }
 @utility anim-swing {
   transform-origin: top center;
-  animation: swing 4.5s ease-in-out infinite;
+  animation: swing 6s ease-in-out infinite;
 }
 @utility anim-bob {
-  animation: bob 5.5s ease-in-out infinite;
+  animation: bob 6.5s ease-in-out infinite;
 }
 @utility anim-marquee {
-  animation: marquee 32s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 @utility anim-flicker {
   transform-origin: bottom center;
   animation: flicker 0.9s ease-in-out infinite;
 }
 @utility anim-twinkle {
-  animation: twinkle 2.4s ease-in-out infinite;
+  animation: twinkle 2.6s ease-in-out infinite;
 }
 @utility anim-pop-in {
-  animation: pop-in 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation: pop-in 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 @utility anim-rise-in {
-  animation: rise-in 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  animation: rise-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 @utility anim-wiggle {
-  animation: wiggle 1.6s ease-in-out infinite;
+  animation: wiggle 1.8s ease-in-out infinite;
 }
 @utility anim-spin-slow {
-  animation: spin-slow 14s linear infinite;
+  animation: spin-slow 26s linear infinite;
+}
+@utility anim-aurora {
+  animation: aurora 16s ease-in-out infinite;
+}
+@utility anim-bulb {
+  animation: bulb 2.4s ease-in-out infinite;
+}
+@utility anim-sheen {
+  background-size: 200% 100%;
+  animation: sheen 6s linear infinite;
 }
 @utility anim-shimmer {
   background-image: linear-gradient(
     100deg,
     var(--blush) 20%,
     var(--sun) 40%,
-    var(--mint) 55%,
+    var(--lilac) 60%,
     var(--blush) 80%
   );
   background-size: 200% 100%;
-  animation: shimmer 2.2s linear infinite;
+  animation: shimmer 2.4s linear infinite;
 }
 @utility confetti-piece {
   position: absolute;
   top: 0;
-  width: 10px;
-  height: 16px;
+  width: 8px;
+  height: 14px;
   border-radius: 2px;
   animation: confetti-drop linear infinite;
 }
@@ -424,10 +527,10 @@
 /* Scroll reveal: elements start lowered and settle in when they enter the viewport. */
 .reveal {
   opacity: 0;
-  transform: translateY(34px) rotate(var(--reveal-tilt, 0deg));
+  transform: translateY(40px) scale(0.98);
   transition:
-    opacity 0.7s ease,
-    transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.in {

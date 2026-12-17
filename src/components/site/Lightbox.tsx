@@ -20,7 +20,7 @@ export function Lightbox({
       <DialogContent className="sticker-lg max-h-[92vh] max-w-[min(92vw,640px)] gap-4 overflow-y-auto rounded-3xl bg-card p-4 sm:rounded-3xl">
         <DialogTitle className="sr-only">{alt}</DialogTitle>
         <DialogDescription className="sr-only">{t("صورة مكبّرة", "Enlarged photo")}</DialogDescription>
-        {src ? <img src={src} alt={alt} className="max-h-[68vh] w-full rounded-2xl border-2 border-ink object-contain" /> : null}
+        {src ? <img src={src} alt={alt} className="max-h-[68vh] w-full rounded-2xl border border-line object-contain" /> : null}
         {children ? <div className="flex flex-wrap items-center justify-center gap-3">{children}</div> : null}
       </DialogContent>
     </Dialog>

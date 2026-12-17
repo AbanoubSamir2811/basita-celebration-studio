@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const FLAG_COLORS = ["var(--sun)", "var(--mint)", "var(--cream)", "var(--lilac)", "var(--tangerine)", "var(--sky)"];
+const FLAG_COLORS = ["var(--blush)", "var(--lilac)", "var(--sun)", "var(--mint)", "var(--tangerine)", "var(--sky)"];
 
 /** A string of party flags that sways gently. */
 export function Bunting({ className, flags = 16 }: { className?: string; flags?: number }) {
@@ -19,7 +19,8 @@ export function Bunting({ className, flags = 16 }: { className?: string; flags?:
         d={`M0 14 Q ${width / 2} ${14 + 92} ${width} 14`}
         fill="none"
         stroke="var(--ink)"
-        strokeWidth="3"
+        strokeOpacity="0.35"
+        strokeWidth="1.5"
         vectorEffect="non-scaling-stroke"
       />
       {Array.from({ length: flags }, (_, i) => {
@@ -32,10 +33,6 @@ export function Bunting({ className, flags = 16 }: { className?: string; flags?:
             key={i}
             d={`M${x} ${y1} L${x + w} ${y2} L${x + w / 2} ${(y1 + y2) / 2 + 52} Z`}
             fill={FLAG_COLORS[i % FLAG_COLORS.length]}
-            stroke="var(--ink)"
-            strokeWidth="2.5"
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
           />
         );
       })}
@@ -60,11 +57,12 @@ export function Balloon({
       className={cn("anim-balloon pointer-events-none absolute", className)}
       style={{ animationDelay: `${delay}s`, width: size }}
     >
-      <svg viewBox="0 0 90 190" className="w-full overflow-visible">
-        <path d="M45 112 C 30 135, 62 150, 44 188" fill="none" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
-        <ellipse cx="45" cy="56" rx="40" ry="50" fill={color} stroke="var(--ink)" strokeWidth="3" />
-        <path d="M38 105 L52 105 L45 116 Z" fill={color} stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M22 38 C 26 24, 36 18, 44 17" fill="none" stroke="var(--cream)" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
+      <svg viewBox="0 0 90 190" className="w-full overflow-visible drop-shadow-[0_18px_22px_rgb(0_0_0/0.12)]">
+        <path d="M45 112 C 30 135, 62 150, 44 188" fill="none" stroke="var(--ink)" strokeOpacity="0.3" strokeWidth="1.5" strokeLinecap="round" />
+        <ellipse cx="45" cy="56" rx="40" ry="50" fill={color} />
+        <ellipse cx="45" cy="56" rx="40" ry="50" fill="var(--ink)" opacity="0.07" clipPath="inset(55% 0 0 0)" />
+        <path d="M38 104 L52 104 L45 115 Z" fill={color} />
+        <ellipse cx="30" cy="34" rx="9" ry="15" fill="white" opacity="0.6" transform="rotate(-24 30 34)" />
       </svg>
     </div>
   );
@@ -76,9 +74,6 @@ export function Sparkle({ className, style }: { className?: string; style?: CSSP
       <path
         d="M20 2 C22 13 27 18 38 20 C27 22 22 27 20 38 C18 27 13 22 2 20 C13 18 18 13 20 2 Z"
         fill="currentColor"
-        stroke="var(--ink)"
-        strokeWidth="2"
-        strokeLinejoin="round"
       />
     </svg>
   );
@@ -102,7 +97,7 @@ export function CakeArt({ className, lit = true }: { className?: string; lit?: b
     <svg viewBox="0 0 200 190" aria-hidden className={className}>
       {[62, 100, 138].map((x, i) => (
         <g key={x}>
-          <rect x={x - 5} y="44" width="10" height="34" rx="3" fill={FLAG_COLORS[(i + 1) % 6]} stroke="var(--ink)" strokeWidth="3" />
+          <rect x={x - 5} y="44" width="10" height="34" rx="3" fill={FLAG_COLORS[(i + 1) % 6]} stroke="var(--ink)" strokeWidth="2.5" />
           {lit && (
             <path
               className="anim-flicker"
@@ -115,23 +110,23 @@ export function CakeArt({ className, lit = true }: { className?: string; lit?: b
           )}
         </g>
       ))}
-      <rect x="40" y="76" width="120" height="46" rx="12" fill="var(--blush)" stroke="var(--ink)" strokeWidth="3.5" />
+      <rect x="40" y="76" width="120" height="46" rx="12" fill="var(--blush)" stroke="var(--ink)" strokeWidth="2.5" />
       <path
         d="M40 92 C52 110 64 110 76 96 C88 112 100 112 112 96 C124 110 136 110 148 96 C152 102 157 104 160 100 V88 C160 80 154 76 148 76 H52 C46 76 40 80 40 88 Z"
         fill="var(--berry)"
         stroke="var(--ink)"
-        strokeWidth="3.5"
+        strokeWidth="2.5"
         strokeLinejoin="round"
       />
-      <rect x="20" y="120" width="160" height="50" rx="14" fill="var(--sun)" stroke="var(--ink)" strokeWidth="3.5" />
+      <rect x="20" y="120" width="160" height="50" rx="14" fill="var(--sun)" stroke="var(--ink)" strokeWidth="2.5" />
       <path
         d="M20 138 C34 158 48 158 62 142 C76 160 90 160 104 142 C118 158 132 158 146 142 C158 156 170 156 180 146 V134 C180 126 174 120 166 120 H34 C26 120 20 126 20 134 Z"
         fill="var(--cream)"
         stroke="var(--ink)"
-        strokeWidth="3.5"
+        strokeWidth="2.5"
         strokeLinejoin="round"
       />
-      <rect x="6" y="168" width="188" height="14" rx="7" fill="var(--mint)" stroke="var(--ink)" strokeWidth="3.5" />
+      <rect x="6" y="168" width="188" height="14" rx="7" fill="var(--mint)" stroke="var(--ink)" strokeWidth="2.5" />
     </svg>
   );
 }
@@ -153,12 +148,12 @@ export function CakeMark({ className }: { className?: string }) {
 export function Marquee({ items, className }: { items: string[]; className?: string }) {
   const loop = [...items, ...items, ...items, ...items];
   return (
-    <div aria-hidden dir="ltr" className={cn("overflow-hidden border-y-[3px] border-ink bg-sun py-3", className)}>
-      <div className="anim-marquee flex w-max items-center gap-8 whitespace-nowrap">
+    <div aria-hidden dir="ltr" className={cn("overflow-hidden border-y border-line bg-card/60 py-5 backdrop-blur-sm", className)}>
+      <div className="anim-marquee flex w-max items-center gap-10 whitespace-nowrap">
         {loop.map((item, i) => (
-          <span key={i} className="font-display flex items-center gap-8 text-2xl text-ink sm:text-3xl">
-            {item}
-            <span className="text-berry">✦</span>
+          <span key={i} className="flex items-center gap-10">
+            <span className={cn("font-display text-4xl sm:text-6xl", i % 2 === 0 ? "text-foreground" : "text-glow")}>{item}</span>
+            <Sparkle className="size-7 text-lilac" />
           </span>
         ))}
       </div>
@@ -167,8 +162,8 @@ export function Marquee({ items, className }: { items: string[]; className?: str
 }
 
 const RAIN = [
-  [4, 0, 9, "berry"], [11, 3, 12, "sun"], [19, 1, 8, "mint"], [27, 5, 11, "cream"], [35, 2, 10, "lilac"],
-  [44, 6, 13, "sun"], [52, 0.5, 9, "tangerine"], [60, 4, 12, "mint"], [68, 2.5, 8, "cream"], [76, 7, 11, "sun"],
+  [4, 0, 9, "berry"], [11, 3, 12, "sun"], [19, 1, 8, "mint"], [27, 5, 11, "lilac"], [35, 2, 10, "blush"],
+  [44, 6, 13, "sun"], [52, 0.5, 9, "tangerine"], [60, 4, 12, "mint"], [68, 2.5, 8, "berry"], [76, 7, 11, "lilac"],
   [84, 1.5, 10, "lilac"], [92, 5.5, 13, "mint"], [97, 3.5, 9, "tangerine"],
 ] as const;
 
@@ -197,7 +192,7 @@ export function ConfettiRain({ className }: { className?: string }) {
 
 export function Kicker({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className={cn("sticker-sm inline-flex -rotate-2 items-center gap-2 rounded-full bg-sun px-4 py-1 text-sm font-bold text-ink", className)}>
+    <span className={cn("inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-4 py-1.5 text-sm font-bold text-foreground backdrop-blur-sm", className)}>
       <span className="text-berry">✦</span>
       {children}
     </span>

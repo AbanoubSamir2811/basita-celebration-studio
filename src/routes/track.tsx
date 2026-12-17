@@ -129,7 +129,7 @@ function TrackPage() {
       <Balloon color="var(--sun)" className="top-40 hidden md:block ltr:-left-28 rtl:-right-28" size={84} delay={1.6} />
       <Panel className="relative">
         <Sparkle className="absolute -top-5 size-11 text-sun ltr:right-8 rtl:left-8" />
-        <h1 className="font-display text-[clamp(3rem,8vw,5.5rem)]">{t("تابع تورتتك.", "Follow your cake")}</h1>
+        <h1 className="font-display text-[clamp(2.6rem,6.5vw,4.6rem)]">{t("تابع تورتتك.", "Follow your cake")}</h1>
         <p className="mt-2 text-lg text-muted-foreground">
           {t("افتح لينك المتابعة اللي استلمته بعد الطلب.", "Open the private link you received when you sent your request.")}
         </p>
@@ -147,9 +147,9 @@ function TrackPage() {
         </div>
 
         {order ? (
-          <div className="anim-rise-in mt-8 space-y-6 border-t-2 border-dashed border-ink/30 pt-7">
+          <div className="anim-rise-in mt-8 space-y-6 border-t-2 border-dashed border-line pt-7">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="font-display text-4xl" dir="ltr">
+              <h2 className="font-display text-3xl" dir="ltr">
                 {order.id}
               </h2>
               <StatusPill status={order.status} />
@@ -168,7 +168,7 @@ function TrackPage() {
                     <li key={i} className="relative flex flex-col items-center gap-1.5 text-center" aria-current={current ? "step" : undefined}>
                       {i > 0 ? <span className={`absolute end-1/2 top-4 h-1 w-full -translate-y-1/2 ${i <= stepIndex ? "bg-primary" : "bg-muted"}`} /> : null}
                       <span
-                        className={`relative grid size-9 place-items-center rounded-full border-2 border-ink ${done ? "bg-primary text-primary-foreground" : current ? "anim-wiggle bg-sun" : "bg-card"}`}
+                        className={`relative grid size-9 place-items-center rounded-full border border-line ${done ? "bg-primary text-primary-foreground" : current ? "anim-wiggle tint-sun" : "bg-card"}`}
                       >
                         {done ? <Check className="size-4" strokeWidth={3} /> : current ? <Cake className="size-4" /> : <span className="text-xs font-bold">{num(i + 1)}</span>}
                       </span>
@@ -183,9 +183,9 @@ function TrackPage() {
             <OrderImages order={order} />
 
             {order.price !== null ? (
-              <div className="sticker rounded-3xl bg-sun p-5">
+              <div className="sticker rounded-3xl tint-sun p-5">
                 <span className="text-sm font-bold">{t("السعر", "Quote")}</span>
-                <strong className="font-display block text-5xl font-normal">
+                <strong className="font-display block text-5xl">
                   {num(order.price)} {t("جنيه", "EGP")}
                 </strong>
                 {order.deposit !== null ? (
@@ -211,7 +211,7 @@ function TrackPage() {
             ) : null}
 
             <div>
-              <h3 className="font-display mb-3 text-3xl">{t("المحادثة", "Discussion")}</h3>
+              <h3 className="font-display mb-3 text-2xl">{t("المحادثة", "Discussion")}</h3>
               <Messages messages={order.messages} />
             </div>
 

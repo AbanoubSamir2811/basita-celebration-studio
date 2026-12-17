@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "بيتا بسكويتة | تورت على ذوقك" },
       { name: "description", content: "تخيّل تورتتك مع بيتا بسكويتة: اوصف فكرتك وشوف شكل التورتة قبل التنفيذ." },
-      { name: "theme-color", content: "#fdf6ea" },
+      { name: "theme-color", content: "#fff5f7" },
       { property: "og:title", content: "بيتا بسكويتة | تورت على ذوقك" },
       { property: "og:description", content: "تخيّل تورتتك مع بيتا بسكويتة: اوصف فكرتك وشوف شكل التورتة قبل التنفيذ." },
       { property: "og:type", content: "website" },
@@ -101,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Lalezar&family=Readex+Pro:wght@300..700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Alexandria:wght@500..900&family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@300..700&display=swap",
       },
     ],
   }),

@@ -210,7 +210,7 @@ function OrderPage() {
         <Link to="/" className={linkPlain}>
           {t("الرئيسية", "Back to home")}
         </Link>
-        <h1 className="font-display mt-4 text-[clamp(3rem,8vw,6rem)]">{t("تورتتك على ذوقك.", "Your cake, your way.")}</h1>
+        <h1 className="font-display mt-4 text-[clamp(2.6rem,6.5vw,5rem)]">{t("تورتتك على ذوقك.", "Your cake, your way.")}</h1>
         <p className="mt-2 text-lg text-muted-foreground">
           {t("ابدأ بفكرة أو صورة أو الطعم اللي بتحبه.", "Start with an idea, a photo, or your favorite flavor.")}
         </p>
@@ -244,9 +244,9 @@ function OrderPage() {
                 <summary className="cursor-pointer font-bold text-primary">{t("مش عارف تكتب إيه؟ شوف أمثلة", "Need inspiration? See examples")}</summary>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
                   {IDEA_EXAMPLES.map((example, i) => (
-                    <div key={i} className="rounded-2xl border-2 border-ink bg-blush p-3 text-sm">
+                    <div key={i} className="rounded-2xl border border-line tint-blush p-3 text-sm">
                       <strong className="block">{pick(example.title)}</strong>
-                      <p className="mt-1 text-ink/80">{pick(example.copy)}</p>
+                      <p className="mt-1 text-foreground/80">{pick(example.copy)}</p>
                       {idea.trim() === "" ? (
                         <button type="button" className={`${linkPlain} mt-2 text-xs`} onClick={() => setIdea(pick(example.copy))}>
                           {t("استخدم المثال", "Use example")}
@@ -257,10 +257,10 @@ function OrderPage() {
                 </div>
               </details>
 
-              <details className="mt-4 rounded-2xl border-2 border-ink bg-background p-4" {...(references.length > 0 ? { open: true } : {})}>
+              <details className="mt-4 rounded-2xl border border-line bg-background p-4" {...(references.length > 0 ? { open: true } : {})}>
                 <summary className="cursor-pointer font-bold">
                   {t("ضيف صور للفكرة (اختياري)", "Add reference images (optional)")}
-                  {references.length > 0 ? <span className="ms-2 rounded-full bg-sun px-2 text-sm">{num(references.length)}</span> : null}
+                  {references.length > 0 ? <span className="ms-2 rounded-full tint-sun px-2 text-sm">{num(references.length)}</span> : null}
                 </summary>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {t("لحد ٤ صور. أول صورة هي المرجع الأساسي.", "Up to 4 photos. The first is the main reference.")}
@@ -268,22 +268,22 @@ function OrderPage() {
                 <div className="mt-3 grid grid-cols-4 gap-2.5">
                   {references.map((ref, i) => (
                     <figure key={ref.path} className="anim-pop-in relative">
-                      <img src={ref.url} alt={`${t("صورة مرجعية", "Reference")} ${i + 1}`} className="aspect-square w-full rounded-xl border-2 border-ink object-cover" />
+                      <img src={ref.url} alt={`${t("صورة مرجعية", "Reference")} ${i + 1}`} className="aspect-square w-full rounded-xl border border-line object-cover" />
                       {i === 0 ? (
-                        <figcaption className="absolute bottom-1 start-1 rounded-full bg-sun px-1.5 text-[10px] font-bold">{t("الأساسي", "Main")}</figcaption>
+                        <figcaption className="absolute bottom-1 start-1 rounded-full tint-sun px-1.5 text-[10px] font-bold">{t("الأساسي", "Main")}</figcaption>
                       ) : null}
                       <button
                         type="button"
                         aria-label={`${t("شيل الصورة", "Remove image")} ${i + 1}`}
                         onClick={() => setReferences((current) => current.filter((r) => r.path !== ref.path))}
-                        className="absolute -end-2 -top-2 grid size-7 cursor-pointer place-items-center rounded-full border-2 border-ink bg-card hover:bg-primary hover:text-primary-foreground"
+                        className="absolute -end-2 -top-2 grid size-7 cursor-pointer place-items-center rounded-full border border-line bg-card hover:bg-primary hover:text-primary-foreground"
                       >
                         <X className="size-3.5" />
                       </button>
                     </figure>
                   ))}
                   {references.length < MAX_REFERENCES ? (
-                    <label className="grid aspect-square cursor-pointer place-items-center rounded-xl border-2 border-dashed border-ink bg-card text-center text-xs font-bold transition-colors hover:bg-sun">
+                    <label className="grid aspect-square cursor-pointer place-items-center rounded-xl border border-dashed border-line bg-card text-center text-xs font-bold transition-colors hover:bg-foreground/10">
                       <span className="flex flex-col items-center gap-1">
                         {uploading ? <Loader2 className="size-5 animate-spin" /> : <ImagePlus className="size-5" />}
                         {t("ضيف صور", "Add photos")} ({num(references.length)}/{num(MAX_REFERENCES)})
@@ -310,7 +310,7 @@ function OrderPage() {
                         type="button"
                         aria-label={`${t("اختار التصميم رقم", "Choose design")} ${i + 1}`}
                         onClick={() => void addGalleryReference(photo.url)}
-                        className="cursor-pointer overflow-hidden rounded-xl border-2 border-ink transition-transform hover:-translate-y-1 hover:rotate-2"
+                        className="cursor-pointer overflow-hidden rounded-xl border border-line transition-transform hover:-translate-y-1 hover:rotate-2"
                       >
                         <img src={photo.url} alt="" loading="lazy" className="aspect-square w-full object-cover" />
                       </button>
@@ -326,7 +326,7 @@ function OrderPage() {
               </details>
             </div>
 
-            <div className="border-t-2 border-dashed border-ink/30 pt-6">
+            <div className="border-t-2 border-dashed border-line pt-6">
               <h2 className="font-display text-3xl">{t("التفاصيل", "The details")}</h2>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 <Field label={t("المناسبة", "Occasion")}>
@@ -367,7 +367,7 @@ function OrderPage() {
             </div>
           </fieldset>
 
-          <div className="mt-6 space-y-3 border-t-2 border-dashed border-ink/30 pt-6">
+          <div className="mt-6 space-y-3 border-t-2 border-dashed border-line pt-6">
             <ErrorNote>{formError}</ErrorNote>
             <button type="button" className={btn("berry", "lg", "w-full")} disabled={locked} onClick={() => void generate(false)}>
               {busy ? <Loader2 className="size-5 animate-spin" /> : <Wand2 className="size-5" />}
@@ -376,17 +376,17 @@ function OrderPage() {
           </div>
         </Panel>
 
-        <Panel className="bg-sun lg:sticky lg:top-24">
+        <Panel className="tint-sun lg:sticky lg:top-24">
           <div className="flex items-center justify-between gap-3">
             <h2 className="font-display text-3xl">{t("شوف فكرتك", "See your idea")}</h2>
-            <span className="rounded-full border-2 border-ink bg-card px-3 py-0.5 text-xs font-bold">{t("تصور مبدئي", "Concept preview")}</span>
+            <span className="rounded-full border border-line bg-card px-3 py-0.5 text-xs font-bold">{t("تصور مبدئي", "Concept preview")}</span>
           </div>
 
-          <div className="relative mt-4 aspect-square overflow-hidden rounded-[1.4rem] border-[2.5px] border-ink bg-card" aria-live="polite">
+          <div className="relative mt-4 aspect-square overflow-hidden rounded-[1.4rem] border border-line bg-card" aria-live="polite">
             {concept ? (
               <img key={concept.path} src={concept.url} alt={t("تصوّر مبدئي للتورتة", "Cake concept")} className="anim-pop-in h-full w-full object-cover" />
             ) : (
-              <div className="confetti-dots grid h-full place-items-center bg-blush">
+              <div className="confetti-dots grid h-full place-items-center tint-blush">
                 <CakeArt className="w-1/2" lit={!busy} />
               </div>
             )}
@@ -404,7 +404,7 @@ function OrderPage() {
                       aria-pressed={i === activeIndex}
                       aria-label={`${t("النسخة", "Version")} ${i + 1}`}
                       onClick={() => setActiveIndex(i)}
-                      className={`size-14 cursor-pointer overflow-hidden rounded-xl border-2 border-ink transition-transform hover:-translate-y-1 ${i === activeIndex ? "ring-4 ring-primary" : "opacity-70"}`}
+                      className={`size-14 cursor-pointer overflow-hidden rounded-xl border border-line transition-transform hover:-translate-y-1 ${i === activeIndex ? "ring-4 ring-primary" : "opacity-70"}`}
                     >
                       <img src={item.url} alt="" className="h-full w-full object-cover" />
                     </button>
@@ -436,7 +436,7 @@ function OrderPage() {
           <button type="button" className={btn("ink", "lg", "mt-5 w-full")} disabled={locked} onClick={openCheckout}>
             {t("ابعت الطلب", "Send request")}
           </button>
-          <p className="mt-3 text-center text-xs text-ink/70">
+          <p className="mt-3 text-center text-xs text-foreground/70">
             {t("بيتا هتراجع طلبك وتأكد معاك التصميم والسعر والميعاد.", "Beta will review your request and confirm the design, availability and price with you.")}
           </p>
         </Panel>
@@ -444,7 +444,7 @@ function OrderPage() {
 
       <Dialog open={checkoutOpen} onOpenChange={setCheckoutOpen}>
         <DialogContent className="sticker-lg max-h-[92vh] max-w-[min(94vw,560px)] overflow-y-auto rounded-3xl bg-card p-5 sm:rounded-3xl sm:p-7">
-          <DialogTitle className="font-display text-4xl font-normal">{t("إرسال طلبك", "Send your request")}</DialogTitle>
+          <DialogTitle className="font-display text-3xl">{t("إرسال طلبك", "Send your request")}</DialogTitle>
           <DialogDescription className="sr-only">{t("بيانات الاستلام والتواصل", "Pickup and contact details")}</DialogDescription>
           {validServings !== null && occasion && flavor ? (
             <Checkout
@@ -564,7 +564,7 @@ function Checkout({
             type="button"
             aria-pressed={date === d}
             onClick={() => setDate(d)}
-            className={`cursor-pointer rounded-full border-2 border-ink px-3 py-1 text-sm font-bold transition-colors ${date === d ? "bg-ink text-cream" : "bg-card hover:bg-sun"}`}
+            className={`cursor-pointer rounded-full border border-line px-3 py-1 text-sm font-bold transition-colors ${date === d ? "bg-foreground text-background" : "bg-card hover:bg-foreground/10"}`}
           >
             {fmtDate(d)}
           </button>
@@ -591,7 +591,7 @@ function Checkout({
       <p className="text-xs text-muted-foreground">
         {t("بيانات التواصل بتوصل لبيتا لمتابعة طلبك فقط، مش لموديل الصور.", "Your contact details are shared with Beta for this request only, not with the image model.")}
       </p>
-      <details className="rounded-2xl border-2 border-ink bg-blush p-3">
+      <details className="rounded-2xl border border-line tint-blush p-3">
         <summary className="cursor-pointer font-bold">{t("راجع تفاصيل تورتتك", "Review your cake details")}</summary>
         <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
           {summary.map(([label, value]) => (
@@ -636,11 +636,11 @@ function Success({ receipt, onNew }: { receipt: Receipt; onNew: () => void }) {
 
   return (
     <div className="mx-auto w-[min(680px,calc(100%-2rem))] py-16 text-center">
-      <Panel className="confetti-dots relative bg-mint px-6 py-12">
-        <span className="anim-pop-in sticker mx-auto grid size-20 place-items-center rounded-full bg-sun">
+      <Panel className="confetti-dots relative tint-mint px-6 py-12">
+        <span className="anim-pop-in sticker mx-auto grid size-20 place-items-center rounded-full tint-sun">
           <Check className="size-10" strokeWidth={3} />
         </span>
-        <h1 className="font-display mt-6 text-6xl">{t("الطلب اتسجّل.", "Request sent")}</h1>
+        <h1 className="font-display mt-6 text-5xl">{t("الطلب اتسجّل.", "Request sent")}</h1>
         <p className="mt-3">
           <Kicker className="rotate-0 bg-card text-lg">
             {t("رقم الطلب", "Request number")} <span dir="ltr">{receipt.id}</span>
