@@ -415,19 +415,32 @@ export async function adminDelete(id: string) {
 /* ---------- gallery ---------- */
 
 export async function listGallery() {
-  const { data, error } = await supabaseAdmin
-    .from("gallery_items")
-    .select("id,title,category,image_path")
-    .order("created_at", { ascending: false })
-    .order("id")
-    .limit(200);
-  if (error) return { items: [] };
-  const urls = await signPaths(data.map((item) => item.image_path));
-  return {
-    items: data
-      .map((item) => ({ id: item.id, title: item.title, category: item.category, url: urls.get(item.image_path) ?? "" }))
-      .filter((item) => item.url),
-  };
+  try {
+    const { data, error } = await supabaseAdmin
+      .from("gallery_items")
+      .select("id,title,category,image_path")
+      .order("created_at", { ascending: false })
+      .order("id")
+      .limit(200);
+    if (error) return { items: [] };
+    const urls = await signPaths(data.map((item) => item.image_path));
+    return {
+      items: data
+        .map((item) => ({
+          id: item.id,
+          title: item.title,
+          category: item.category,
+          url: urls.get(item.image_path) ?? "",
+        }))
+        .filter((item) => item.url),
+    };
+  } catch {
+    // The built-in portfolio remains available when an external deployment
+    // has no Cloud credentials or signing/storage is temporarily unavailable.
+    // Do not serialize infrastructure error details into public page HTML.
+    console.error("Gallery unavailable; using the built-in portfolio.");
+    return { items: [] };
+  }
 }
 
 export async function adminGalleryAdd(title: string, category: string, dataUrl: string) {
