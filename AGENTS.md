@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the built-in cake portfolio and studio demo as real files in `public/images`, referenced with same-origin paths, so external hosts such as Vercel can serve them without Lovable asset proxy support. Customer uploads remain in private Cloud storage.
