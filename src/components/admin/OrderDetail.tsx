@@ -30,13 +30,11 @@ function whatsappLink(order: AdminOrder, fmtDate: (d: string) => string): string
 
 export function OrderDetail({
   order,
-  adminKey,
   onClose,
   onSaved,
   onDeleted,
 }: {
   order: AdminOrder;
-  adminKey: string;
   onClose: () => void;
   onSaved: (order: AdminOrder) => void;
   onDeleted: (id: string) => void;
@@ -69,7 +67,6 @@ export function OrderDetail({
     try {
       const result = await update({
         data: {
-          key: adminKey,
           id: order.id,
           version: order.version,
           status,
@@ -97,7 +94,7 @@ export function OrderDetail({
     if (!window.confirm(t("تمسح الطلب ده نهائيًا؟", "Delete this request permanently?"))) return;
     setSaving(true);
     try {
-      const result = await remove({ data: { key: adminKey, id: order.id } });
+      const result = await remove({ data: { id: order.id } });
       if (!result.ok) {
         setError(pick(errorPair(result.error)));
         return;

@@ -1,4 +1,5 @@
 import { editImage, generateImage, GatewayError } from "@lovable.dev/ai-gateway";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database } from "@/integrations/supabase/types";
 import { FLAVORS, OCCASIONS, type FlavorId, type OccasionId } from "./cake-data";
@@ -86,13 +87,16 @@ async function downloadImage(path: string): Promise<Blob | null> {
   return data;
 }
 
-/* ---------- admin key ---------- */
+/* ---------- admin access ---------- */
 
-export async function checkAdminKey(key: string): Promise<Fail | null> {
-  const expected = process.env["ADMIN_ACCESS_KEY"];
-  if (!expected) return fail("not_configured");
-  const [a, b] = await Promise.all([sha256(key), sha256(expected)]);
-  return a === b ? null : fail("unauthorized");
+/** Checks the signed-in caller's admin role with their own client, never the admin client. */
+export async function checkAdmin(caller: Pick<SupabaseClient<Database>, "rpc">, userId: string): Promise<Fail | null> {
+  const { data, error } = await caller.rpc("has_role", { _user_id: userId, _role: "admin" });
+  if (error) {
+    console.error("admin role check failed", error.message);
+    return fail("server");
+  }
+  return data === true ? null : fail("unauthorized");
 }
 
 /* ---------- images ---------- */

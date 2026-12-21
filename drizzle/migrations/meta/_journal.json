@@ -8,6 +8,20 @@
       "when": 1797510261326,
       "tag": "0000_create_orders_and_gallery",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797876023060,
+      "tag": "0001_admin_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797876032536,
+      "tag": "0002_admin_roles_policy_tune",
+      "breakpoints": true
     }
   ]
 }

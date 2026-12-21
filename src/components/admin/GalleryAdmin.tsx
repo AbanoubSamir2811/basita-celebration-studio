@@ -11,7 +11,7 @@ import { adminGalleryAddFn, adminGalleryRemoveFn, listGalleryFn } from "@/lib/or
 
 type Category = (typeof GALLERY_CATEGORIES)[number];
 
-export function GalleryAdmin({ adminKey }: { adminKey: string }) {
+export function GalleryAdmin() {
   const { t, pick } = useLang();
   const queryClient = useQueryClient();
   const list = useServerFn(listGalleryFn);
@@ -39,7 +39,7 @@ export function GalleryAdmin({ adminKey }: { adminKey: string }) {
         setError(pick(errorPair("invalid_image")));
         return;
       }
-      const result = await add({ data: { key: adminKey, title: title.trim(), category, dataUrl } });
+      const result = await add({ data: { title: title.trim(), category, dataUrl } });
       if (!result.ok) {
         setError(pick(errorPair(result.error)));
         return;
@@ -59,7 +59,7 @@ export function GalleryAdmin({ adminKey }: { adminKey: string }) {
     if (!window.confirm(t("تشيل الصورة دي من المعرض؟", "Remove this photo from the gallery?"))) return;
     setBusy(true);
     try {
-      const result = await remove({ data: { key: adminKey, id } });
+      const result = await remove({ data: { id } });
       if (!result.ok) setError(pick(errorPair(result.error)));
       await refresh();
     } catch {

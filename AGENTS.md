@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep the built-in cake portfolio and studio demo as real files in `public/images`, referenced with same-origin paths, so external hosts such as Vercel can serve them without Lovable asset proxy support. Customer uploads remain in private Cloud storage.
+- Studio (admin) access uses email/password sign-in plus the `admin` role in `user_roles`; every admin server function runs `requireSupabaseAuth` then `checkAdmin`. Never bring back a shared access key passed as input: a per-account session can be revoked and is checked server-side.

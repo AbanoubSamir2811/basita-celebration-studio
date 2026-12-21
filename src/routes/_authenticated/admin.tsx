@@ -1,18 +1,21 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Loader2, LogOut, RefreshCw } from "lucide-react";
-import { useCallback, useState, type FormEvent } from "react";
+import { LogOut, RefreshCw } from "lucide-react";
+import { useCallback, useState } from "react";
 import { GalleryAdmin } from "@/components/admin/GalleryAdmin";
 import { OrderDetail } from "@/components/admin/OrderDetail";
 import { Kicker } from "@/components/site/Party";
 import { ErrorNote, Field, Panel, StatusPill, btn, linkPlain } from "@/components/site/ui";
+import { supabase } from "@/integrations/supabase/client";
 import { BRAND } from "@/lib/cake-data";
 import { errorPair } from "@/lib/errors";
 import { useLang } from "@/lib/i18n";
 import { ACCEPTED_STATUSES, STATUS_IDS, STATUS_LABELS, financialNumbers, todayCairo, type AdminOrder, type OrderStatus } from "@/lib/orders";
 import { adminGetFn, adminListFn } from "@/lib/orders.functions";
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/_authenticated/admin")({
+  loader: () => adminListFn(),
   head: () => ({
     meta: [
       { title: "إدارة التورت | بيتا بسكويتة" },
@@ -25,7 +28,18 @@ export const Route = createFileRoute("/admin")({
     ],
   }),
   component: AdminPage,
+  errorComponent: AdminUnavailable,
+  notFoundComponent: AdminUnavailable,
 });
+
+function AdminUnavailable() {
+  const { t } = useLang();
+  return (
+    <div className="mx-auto w-[min(1180px,calc(100%-2rem))] py-14">
+      <ErrorNote>{t("معرفناش نفتح الإدارة. اعمل تحديث للصفحة وجرّب تاني.", "We couldn't open the studio. Refresh the page and try again.")}</ErrorNote>
+    </div>
+  );
+}
 
 type Tab = "orders" | "schedule" | "finance" | "gallery";
 const TABS: { id: Tab; label: [string, string] }[] = [
@@ -40,49 +54,30 @@ function AdminPage() {
   const { t, pick } = useLang();
   const listOrders = useServerFn(adminListFn);
   const getOrder = useServerFn(adminGetFn);
-  const [adminKey, setAdminKey] = useState("");
-  const [keyInput, setKeyInput] = useState("");
-  const [orders, setOrders] = useState<AdminOrder[]>([]);
+  const initial = Route.useLoaderData();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const allowed = initial.ok || initial.error !== "unauthorized";
+  const [orders, setOrders] = useState<AdminOrder[]>(initial.ok ? initial.orders : []);
   const [active, setActive] = useState<AdminOrder | null>(null);
   const [tab, setTab] = useState<Tab>("orders");
-  const [error, setError] = useState("");
-  const [loginError, setLoginError] = useState("");
+  const [error, setError] = useState(initial.ok ? "" : pick(errorPair(initial.error)));
   const [loading, setLoading] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(() => todayCairo().slice(0, 7));
   const [calendarDay, setCalendarDay] = useState(() => todayCairo());
 
-  const logout = () => {
-    setAdminKey("");
-    setOrders([]);
-    setActive(null);
-    setError("");
-  };
-
-  const login = async (event: FormEvent) => {
-    event.preventDefault();
-    setLoading(true);
-    setLoginError("");
-    try {
-      const result = await listOrders({ data: { key: keyInput } });
-      if (!result.ok) {
-        setLoginError(pick(errorPair(result.error)));
-        return;
-      }
-      setOrders(result.orders);
-      setAdminKey(keyInput);
-      setKeyInput("");
-    } catch {
-      setLoginError(pick(errorPair("server")));
-    } finally {
-      setLoading(false);
-    }
+  const logout = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    await navigate({ to: "/auth", replace: true });
   };
 
   const openOrder = useCallback(
     async (id: string) => {
       setError("");
       try {
-        const result = await getOrder({ data: { key: adminKey, id } });
+        const result = await getOrder({ data: { id } });
         if (!result.ok) {
           setError(pick(errorPair(result.error)));
           return;
@@ -93,16 +88,15 @@ function AdminPage() {
         setError(pick(errorPair("server")));
       }
     },
-    [adminKey, getOrder, pick],
+    [getOrder, pick],
   );
 
   const refresh = async () => {
     setLoading(true);
     setError("");
     try {
-      const result = await listOrders({ data: { key: adminKey } });
+      const result = await listOrders();
       if (!result.ok) {
-        if (result.error === "unauthorized") logout();
         setError(pick(errorPair(result.error)));
         return;
       }
@@ -127,28 +121,16 @@ function AdminPage() {
           <Kicker>{pick(BRAND)}</Kicker>
           <h1 className="font-display mt-4 text-[clamp(2.6rem,6.5vw,4.6rem)]">{t("إدارة التورت.", "Order studio")}</h1>
         </div>
-        {adminKey ? (
-          <button type="button" className={btn("cream", "sm")} onClick={logout}>
-            <LogOut className="size-4" />
-            {t("خروج", "Sign out")}
-          </button>
-        ) : null}
+        <button type="button" className={btn("cream", "sm")} onClick={() => void logout()}>
+          <LogOut className="size-4" />
+          {t("خروج", "Sign out")}
+        </button>
       </div>
 
-      {!adminKey ? (
-        <Panel className="mx-auto mt-10 max-w-md tint-sun">
-          <h2 className="font-display text-3xl">{t("دخول الإدارة", "Owner sign in")}</h2>
-          <form onSubmit={(e) => void login(e)} className="mt-4 space-y-4">
-            <Field label={t("مفتاح الدخول", "Access key")}>
-              <input className="field" type="password" autoComplete="current-password" value={keyInput} onChange={(e) => setKeyInput(e.target.value)} required />
-            </Field>
-            <ErrorNote>{loginError}</ErrorNote>
-            <button type="submit" className={btn("ink")} disabled={loading}>
-              {loading ? <Loader2 className="size-4 animate-spin" /> : null}
-              {t("دخول", "Sign in")}
-            </button>
-          </form>
-        </Panel>
+      {!allowed ? (
+        <div className="mt-10">
+          <ErrorNote>{error}</ErrorNote>
+        </div>
       ) : (
         <div className="mt-8 space-y-7">
           <div className="flex flex-wrap items-center gap-2.5" role="tablist" aria-label={t("أقسام الإدارة", "Studio sections")}>
@@ -196,14 +178,13 @@ function AdminPage() {
             />
           ) : null}
           {tab === "finance" ? <FinanceTab orders={orders} onOpen={(id) => void openOrder(id)} /> : null}
-          {tab === "gallery" ? <GalleryAdmin adminKey={adminKey} /> : null}
+          {tab === "gallery" ? <GalleryAdmin /> : null}
 
           {active && tab !== "gallery" ? (
             <div id="order-detail" className="scroll-mt-24">
               <OrderDetail
                 key={`${active.id}-${active.version}`}
                 order={active}
-                adminKey={adminKey}
                 onClose={() => setActive(null)}
                 onSaved={(saved) => {
                   setActive(saved);

@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { FLAVOR_IDS, GALLERY_CATEGORIES, OCCASION_IDS } from "./cake-data";
 import { STATUS_IDS } from "./orders";
 import * as server from "./orders.server";
@@ -11,7 +12,6 @@ const occasion = z.enum(OCCASION_IDS);
 const flavor = z.enum(FLAVOR_IDS);
 const orderId = z.string().regex(/^BB-[A-Z0-9]{6}$/);
 const token = z.string().regex(/^[A-Za-z0-9_-]{20,64}$/);
-const adminKey = z.string().min(1).max(200);
 const money = z.number().int().min(0).max(999_999);
 
 export const uploadReferenceFn = createServerFn({ method: "POST" })
@@ -81,18 +81,19 @@ export const replyOrderFn = createServerFn({ method: "POST" })
 export const listGalleryFn = createServerFn({ method: "GET" }).handler(async () => server.listGallery());
 
 export const adminListFn = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ key: adminKey }).parse(d))
-  .handler(async ({ data }) => (await server.checkAdminKey(data.key)) ?? server.adminList());
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => (await server.checkAdmin(context.supabase, context.userId)) ?? server.adminList());
 
 export const adminGetFn = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ key: adminKey, id: orderId }).parse(d))
-  .handler(async ({ data }) => (await server.checkAdminKey(data.key)) ?? server.adminGet(data.id));
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ id: orderId }).parse(d))
+  .handler(async ({ data, context }) => (await server.checkAdmin(context.supabase, context.userId)) ?? server.adminGet(data.id));
 
 export const adminUpdateFn = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d) =>
     z
       .object({
-        key: adminKey,
         id: orderId,
         version: z.number().int(),
         status: z.enum(STATUS_IDS),
@@ -105,21 +106,21 @@ export const adminUpdateFn = createServerFn({ method: "POST" })
       })
       .parse(d),
   )
-  .handler(async ({ data }) => {
-    const { key, ...input } = data;
-    return (await server.checkAdminKey(key)) ?? server.adminUpdate(input);
-  });
+  .handler(async ({ data, context }) => (await server.checkAdmin(context.supabase, context.userId)) ?? server.adminUpdate(data));
 
 export const adminDeleteFn = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ key: adminKey, id: orderId }).parse(d))
-  .handler(async ({ data }) => (await server.checkAdminKey(data.key)) ?? server.adminDelete(data.id));
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ id: orderId }).parse(d))
+  .handler(async ({ data, context }) => (await server.checkAdmin(context.supabase, context.userId)) ?? server.adminDelete(data.id));
 
 export const adminGalleryAddFn = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d) =>
-    z.object({ key: adminKey, title: z.string().trim().max(70), category: z.enum(GALLERY_CATEGORIES), dataUrl }).parse(d),
+    z.object({ title: z.string().trim().max(70), category: z.enum(GALLERY_CATEGORIES), dataUrl }).parse(d),
   )
-  .handler(async ({ data }) => (await server.checkAdminKey(data.key)) ?? server.adminGalleryAdd(data.title, data.category, data.dataUrl));
+  .handler(async ({ data, context }) => (await server.checkAdmin(context.supabase, context.userId)) ?? server.adminGalleryAdd(data.title, data.category, data.dataUrl));
 
 export const adminGalleryRemoveFn = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ key: adminKey, id: z.string().uuid() }).parse(d))
-  .handler(async ({ data }) => (await server.checkAdminKey(data.key)) ?? server.adminGalleryRemove(data.id));
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ data, context }) => (await server.checkAdmin(context.supabase, context.userId)) ?? server.adminGalleryRemove(data.id));
