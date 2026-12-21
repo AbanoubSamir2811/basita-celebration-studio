@@ -72,6 +72,7 @@
   --color-lilac: var(--lilac);
   --color-sky: var(--sky);
   --color-blush: var(--blush);
+  --color-whatsapp: var(--whatsapp);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -95,6 +96,7 @@
   --cream: oklch(0.985 0.012 60);
   --line: color-mix(in oklab, var(--ink) 13%, transparent);
   --berry: oklch(0.66 0.16 2);
+  --whatsapp: #25d366;
   --berry-deep: oklch(0.52 0.16 2);
   --ember: oklch(0.64 0.16 330);
   --sun: oklch(0.92 0.09 88);

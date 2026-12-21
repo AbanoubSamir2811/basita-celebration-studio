@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BRAND, BRAND_TAGLINE, INSTAGRAM_URL } from "@/lib/cake-data";
+import { BRAND, BRAND_TAGLINE, FACEBOOK_URL, INSTAGRAM_URL, WHATSAPP_URL } from "@/lib/cake-data";
 import { useLang } from "@/lib/i18n";
 import { Sparkle } from "./Party";
 
@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div aria-hidden className="anim-aurora absolute -top-40 size-[30rem] rounded-full bg-berry/40 blur-[110px] ltr:-left-24 rtl:-right-24" />
       <div aria-hidden className="anim-aurora absolute -bottom-52 size-[28rem] rounded-full bg-lilac/40 blur-[110px] ltr:-right-24 rtl:-left-24" style={{ animationDelay: "-6s" }} />
       <Sparkle className="absolute top-10 size-10 text-blush ltr:right-[14%] rtl:left-[14%]" />
-      <div className="relative mx-auto flex w-[min(1180px,calc(100%-2rem))] flex-col gap-10 py-16 md:flex-row md:items-end md:justify-between">
+      <div className="relative mx-auto flex w-[min(1180px,calc(100%-2rem))] flex-col gap-10 pt-16 pb-28 md:flex-row md:items-end md:justify-between">
         <div>
           <strong className={`${lang === "ar" ? "font-script text-7xl" : "font-display text-5xl"} block text-blush`}>{pick(BRAND)}</strong>
           <span className="mt-2 block text-background/70">{pick(BRAND_TAGLINE)}</span>
@@ -29,6 +29,12 @@ export function SiteFooter() {
           </Link>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={footerLink}>
             Instagram
+          </a>
+          <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className={footerLink}>
+            Facebook
+          </a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={footerLink}>
+            {t("واتساب", "WhatsApp")}
           </a>
           <Link to="/admin" className={footerLink}>
             {t("الإدارة", "Studio")}

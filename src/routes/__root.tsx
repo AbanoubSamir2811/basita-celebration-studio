@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { ConfettiCanvas } from "@/components/site/Confetti";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { LangProvider } from "@/lib/i18n";
@@ -152,6 +153,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+        <WhatsAppButton />
         <ConfettiCanvas />
         <Toaster position="top-center" />
       </LangProvider>

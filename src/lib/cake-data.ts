@@ -4,6 +4,10 @@ export type Pair = readonly [string, string];
 export const BRAND: Pair = ["بيتا بسكويتة", "Beta Baskweta"];
 export const BRAND_TAGLINE: Pair = ["تورت مخصوصة", "Custom cakes"];
 export const INSTAGRAM_URL = "https://www.instagram.com/beta_baskweta/";
+export const FACEBOOK_URL = "https://www.facebook.com/share/g/1ARKYUwXsv/";
+/** WhatsApp number in international format, digits only (+20 12 10664722). */
+export const WHATSAPP_NUMBER = "201210664722";
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export const OCCASIONS = {
   birthday: ["عيد ميلاد", "Birthday"],
